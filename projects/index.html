@@ -1,14 +1,28 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f6">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (!["light", "dark", "pink"].includes(t)) {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<script defer src="../assets/js/portal-theme.js"></script>
 <title>项目管理 · 再也的小站</title>
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/css/portal.css">
 <script defer src="../assets/js/planner.js"></script>
+</head>
 <body data-planner="projects">
 <main class="workspace">
-<nav class="workspace-nav" aria-label="工作区导航"><a href="../">← 小站入口</a><a href="../schedule/">日程管理 →</a></nav>
+<nav class="workspace-nav" aria-label="工作区导航"><a href="../">← 小站入口</a><a href="../schedule/">日程管理 →</a><button type="button" class="theme-chip" data-portal-theme-toggle>主题 · 浅色</button></nav>
 <h1>项目管理</h1>
 <p class="intro">记录仅保存在当前浏览器，不会跨设备同步。</p>
 <section class="panel" aria-labelledby="form-title">
@@ -22,7 +36,7 @@
 <noscript><p>请启用 JavaScript 后使用管理功能。</p></noscript>
 </section>
 <p role="status" data-message></p>
-<section aria-labelledby="records-title"><h2 id="records-title">我的项目</h2><ul class="records" data-records></ul></section>
+<section aria-labelledby="records-title"><h2 id="records-title">我的项目</h2><div class="record-toolbar"><div class="filters" role="group" aria-label="筛选记录"><button type="button" data-filter="all" aria-pressed="false">全部 <span data-count="all">0</span></button><button type="button" data-filter="进行中" aria-pressed="false">进行中 <span data-count="进行中">0</span></button><button type="button" data-filter="待开始" aria-pressed="false">待开始 <span data-count="待开始">0</span></button><button type="button" data-filter="已完成" aria-pressed="false">已完成 <span data-count="已完成">0</span></button></div><label class="record-search">搜索标题或备注<input type="search" data-search placeholder="输入关键词"></label><div class="actions"><button type="button" data-export>导出备份</button><button type="button" data-import>导入备份</button><input type="file" data-import-file accept=".json,application/json" hidden></div></div><ul class="records" data-records></ul></section>
 </main>
 </body>
 </html>
