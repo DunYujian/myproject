@@ -36,6 +36,10 @@ myproject/
 
 ## 常用操作
 
+文章页支持自动目录、代码复制、阅读进度和回到顶部；归档页支持分类交集与关键词实时搜索。订阅地址：[RSS](https://dunyujian.cc.cd/feed.xml)。
+
+新增或修改文章后运行 `python scripts/sync_site.py`，同步归档、最近文章、RSS、Sitemap 和 robots.txt；发布前运行 `python scripts/sync_site.py --check` 检查一致性与站内链接。脚本仅使用 Python 标准库。
+
 | 要做什么 | 入口 |
 | --- | --- |
 | 预览与发布网站 | [发布说明](docs/deployment.md) |

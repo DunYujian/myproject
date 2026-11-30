@@ -24,7 +24,7 @@
     if (!Number.isFinite(time) || time < 0) return "--:--";
     return Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2, "0");
   }
-  function normalize(entries) {
+  function normalize(entries, isRemote) {
     if (!Array.isArray(entries)) return [];
     var seen = new Set();
     return entries.filter(function (entry) {
@@ -39,7 +39,12 @@
       if (!artist && /^.+?\s*[-—]\s*.+$/.test(title)) {
         var parts = title.split(/\s*[-—]\s*/); artist = parts.shift(); title = parts.join(" - ");
       }
-      return { file: file, title: title, artist: artist || "本站音乐" };
+      var downloadUrl = "";
+      try {
+        var url = new URL(entry.download_url || entry.downloadUrl);
+        if (url.protocol === "https:" && url.hostname === "raw.githubusercontent.com" && !url.username && !url.password && !url.port) downloadUrl = url.href;
+      } catch (error) {}
+      return { file: file, title: title, artist: artist || "本站音乐", remote: !!isRemote, downloadUrl: downloadUrl };
     });
   }
   async function readJSON(url) {
@@ -103,7 +108,8 @@
     audio.pause();
     current = (index + tracks.length) % tracks.length;
     pendingTime = Number.isFinite(resumeTime) && resumeTime > 0 ? resumeTime : 0;
-    audio.src = new URL(encodeURIComponent(tracks[current].file), base).href;
+    var track = tracks[current];
+    audio.src = track.remote && track.downloadUrl ? track.downloadUrl : new URL(encodeURIComponent(track.file), base).href;
     el("title").textContent = tracks[current].title;
     el("artist").textContent = tracks[current].artist;
     status.textContent = pendingTime ? "已记住进度，点击播放继续。" : "准备好了，点击播放。";
@@ -122,14 +128,19 @@
     var local = false;
     try {
       try { var catalog = await readJSON(new URL("playlist.json", base)); tracks = normalize(catalog.tracks); local = tracks.length > 0; } catch (error) { tracks = []; }
-      if (!tracks.length) tracks = normalize(await readJSON("https://api.github.com/repos/DunYujian/myproject/contents/music?ref=main"));
+      if (!tracks.length) tracks = normalize(await readJSON("https://api.github.com/repos/DunYujian/myproject/contents/music?ref=main"), true);
       if (!tracks.length) { status.textContent = "暂时没有音乐，稍后再来听听。"; el("count").textContent = "0 首"; el("retry").hidden = false; return; }
       loaded = true; controls.hidden = false;
       var restored = tracks.findIndex(function (track) { return track.file === saved.file; });
       choose(restored >= 0 ? restored : 0, false, restored >= 0 ? saved.time : 0);
       if (local) {
         readJSON("https://api.github.com/repos/DunYujian/myproject/contents/music?ref=main").then(function (entries) {
-          normalize(entries).forEach(function (track) { if (!tracks.some(function (existing) { return existing.file === track.file; })) tracks.push(track); });
+          normalize(entries, true).forEach(function (track) {
+            var existing = tracks.find(function (entry) { return entry.file === track.file; });
+            if (existing) existing.downloadUrl = track.downloadUrl || existing.downloadUrl;
+            else tracks.push(track);
+          });
+          if (audio.error) fallback();
           if (!interacted && current === 0 && saved.file && tracks[0].file !== saved.file && audio.paused && audio.currentTime === 0) {
             var restored = tracks.findIndex(function (track) { return track.file === saved.file; });
             if (restored >= 0) choose(restored, false, saved.time);
@@ -168,7 +179,17 @@
   audio.addEventListener("playing", function () { status.textContent = "正在播放"; syncPlay(); });
   audio.addEventListener("pause", function () { syncPlay(); if (!audio.ended && current >= 0 && !audio.error) status.textContent = "已暂停，随时继续。"; save(); });
   audio.addEventListener("waiting", function () { if (!audio.paused) status.textContent = "缓冲中，请稍候…"; });
-  audio.addEventListener("error", function () { status.textContent = "这首音乐暂时无法播放，点击播放重试或切换歌曲。"; syncPlay(); });
+  function fallback() {
+    var track = tracks[current];
+    if (!track || !track.downloadUrl || audio.src === track.downloadUrl) return false;
+    pendingTime = audio.currentTime || pendingTime;
+    var resume = interacted && !audio.ended;
+    audio.src = track.downloadUrl;
+    audio.load();
+    if (resume) play();
+    return true;
+  }
+  audio.addEventListener("error", function () { if (fallback()) return; status.textContent = "这首音乐暂时无法播放，点击播放重试或切换歌曲。"; syncPlay(); });
   audio.addEventListener("ended", function () { choose(mode === "one" ? current : mode === "shuffle" ? randomNext() : current + 1, true); });
   audio.addEventListener("volumechange", syncVolume);
   window.addEventListener("pagehide", save);

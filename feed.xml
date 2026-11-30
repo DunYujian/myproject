@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>再也的小站</title>
+    <link>https://dunyujian.cc.cd/blog.html</link>
+    <description>记录技术、阅读和生活。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://dunyujian.cc.cd/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>用 Codex 接入 Origin：从数据到精美论文图表</title>
+      <link>https://dunyujian.cc.cd/posts/codex-origin-paper-figures.html</link>
+      <description>在 Windows 上通过 origin-mcp 连接 Codex 与 Origin/OriginPro：安装、桥接、TOML 配置、演示数据、绘图提示词与论文图表导出。</description>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/codex-origin-paper-figures.html</guid>
+      <category>学习</category>
+      <category>工作</category>
+    </item>
+    <item>
+      <title>从一个空仓库开始：这个站是怎么搭起来的</title>
+      <link>https://dunyujian.cc.cd/posts/welcome.html</link>
+      <description>没有框架、没有构建步骤，用三个文件把个人博客放到 GitHub Pages 上。</description>
+      <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/welcome.html</guid>
+      <category>学习</category>
+      <category>工作</category>
+    </item>
+    <item>
+      <title>写作是思考的副产品</title>
+      <link>https://dunyujian.cc.cd/posts/essay-writing.html</link>
+      <description>为什么我开始坚持写笔记：不是为了输出，而是为了让模糊的感觉被迫变成句子。</description>
+      <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/essay-writing.html</guid>
+      <category>生活</category>
+      <category>小叙</category>
+      <category>感悟</category>
+    </item>
+    <item>
+      <title>我的极简工具清单</title>
+      <link>https://dunyujian.cc.cd/posts/toolkit.html</link>
+      <description>工具越少，注意力越集中。列出我每天真正打开的那几个软件，以及被我删掉的那些。</description>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/toolkit.html</guid>
+      <category>生活</category>
+      <category>学习</category>
+      <category>工作</category>
+    </item>
+    <item>
+      <title>3、蓝桥杯嵌入式—HAL库-按键单击</title>
+      <link>https://dunyujian.cc.cd/posts/lanqiao-hal-key-click.html</link>
+      <description>蓝桥杯嵌入式 HAL 库按键单击教程：GPIO 与定时器配置、按键消抖和中断回调代码。</description>
+      <pubDate>Sun, 03 Mar 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/lanqiao-hal-key-click.html</guid>
+      <category>学习</category>
+    </item>
+  </channel>
+</rss>
