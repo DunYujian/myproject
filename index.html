@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f6">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (!["light", "dark", "pink"].includes(t)) {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<script defer src="assets/js/portal-theme.js"></script>
 <title>入口 · 再也的小站</title>
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/css/portal.css?v=20261107-1">
@@ -9,8 +22,10 @@
 
 <script defer src="assets/js/stats.js?v=20261105-4"></script>
 <script defer src="assets/js/daily-quote.js?v=1"></script>
+</head>
 <body>
 <main class="landing">
+<nav class="portal-topbar" aria-label="快捷导航"><a href="games.html">游戏</a><a href="posts/index.html">归档</a><a href="feed.xml">RSS</a><button type="button" class="theme-chip" data-portal-theme-toggle>主题 · 浅色</button></nav>
 <div class="portal-hero">
   <div>
     <img src="assets/avatar.svg" alt="" width="72" height="72">
@@ -25,8 +40,8 @@
 </div>
 <nav class="entries" aria-label="小站入口">
 <a href="blog.html"><span>01</span><strong>博客浏览</strong><small>文章与生活记录</small></a>
-<a href="projects/"><span>02</span><strong>项目管理</strong><small>记录项目与推进状态</small></a>
-<a href="schedule/"><span>03</span><strong>日程管理</strong><small>安排日期与待办事项</small></a>
+<a href="projects/" data-portal-summary="projects"><span>02</span><strong>项目管理</strong><small>记录项目与推进状态</small><em class="entry-badge" data-portal-badge="projects" hidden></em></a>
+<a href="schedule/" data-portal-summary="schedule"><span>03</span><strong>日程管理</strong><small>安排日期与待办事项</small><em class="entry-badge" data-portal-badge="schedule" hidden></em></a>
 <a href="tools/"><span>04</span><strong>工具</strong><small>串口调试与数据绘图</small></a>
 </nav>
 <dl class="portal-stats" aria-label="网站访问统计">
