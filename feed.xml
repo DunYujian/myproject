@@ -7,6 +7,25 @@
     <language>zh-CN</language>
     <atom:link href="https://dunyujian.cc.cd/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>当一个 Agent 指挥另一个 Agent：双路并行升级这座小站的实录</title>
+      <link>https://dunyujian.cc.cd/posts/multi-agent-codex-orchestration.html</link>
+      <description>从 CLI 调度、会话纠偏到 Git Worktree 文件边界，记录双路协作升级静态小站的方法。</description>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/multi-agent-codex-orchestration.html</guid>
+      <category>学习</category>
+      <category>工作</category>
+    </item>
+    <item>
+      <title>在算法推荐之外，留一个慢慢逛的角落</title>
+      <link>https://dunyujian.cc.cd/posts/slow-corner-on-the-web.html</link>
+      <description>在刷不完的信息流之外，留存真正用过的技术、读过的书和片刻心情。</description>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://dunyujian.cc.cd/posts/slow-corner-on-the-web.html</guid>
+      <category>生活</category>
+      <category>闲谈</category>
+      <category>小叙</category>
+    </item>
+    <item>
       <title>用 Codex 接入 Origin：从数据到精美论文图表</title>
       <link>https://dunyujian.cc.cd/posts/codex-origin-paper-figures.html</link>
       <description>在 Windows 上通过 origin-mcp 连接 Codex 与 Origin/OriginPro：安装、桥接、TOML 配置、演示数据、绘图提示词与论文图表导出。</description>

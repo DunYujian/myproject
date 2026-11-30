@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f6">
-  <title>测试 · 再也的小站</title>
-  <meta name="description" content="再也的小站独立测试页。">
+  <title>试验田 · 再也的小站</title>
+  <meta name="description" content="调一调小站氛围，算一算草稿字数，留一段专注阅读的时间。">
 
 
   <link rel="canonical" href="https://dunyujian.cc.cd/test/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="测试 · 再也的小站">
+  <meta property="og:title" content="试验田 · 再也的小站">
   <meta property="og:description" content="新想法，从这里开始。">
   <meta property="og:url" content="https://dunyujian.cc.cd/test/">
   <meta property="og:locale" content="zh_CN">
@@ -100,16 +100,14 @@
 <button type="button" class="music-retry" data-music-retry hidden>重新加载歌单</button>
 <noscript><p>启用 JavaScript 后可使用音乐播放器。</p></noscript>
 </div></details></aside><p class="sidebar-caption">让旋律陪你读一会儿。</p></section></aside>
-<main id="main" class="test-page wrap">
-    <p class="test-eyebrow">新想法，从这里开始</p>
-    <h1>测试</h1>
-    <p class="test-intro">这里是再也的小站的独立测试页，用来尝试新功能、调整样式。</p>
-    <section class="test-space" aria-labelledby="test-space-title">
-      <h2 id="test-space-title">留一块空地</h2>
-      <p>测试区域已准备好，之后的新尝试会放在这里。</p>
-    </section>
-    <a class="test-back" href="../blog.html">← 返回首页</a>
-  </main>
+<main id="main" class="test-page wrap" data-lab>
+<p class="test-eyebrow">PLAY / WRITE / PAUSE</p><h1>试验田 · 小站实验室</h1><p class="test-intro">把几个小想法放在这里。调好喜欢的颜色，写一点字，再留一段时间给阅读。</p>
+<noscript><p>这三项实验需要启用 JavaScript；输入的草稿只在当前页面内计算。</p></noscript>
+<section class="lab-card" aria-labelledby="mood-title"><span class="lab-number">实验 01 / ATMOSPHERE</span><h2 id="mood-title">站点氛围与主题调色台</h2><p>给这个角落换一种心情。偏好会保存在当前浏览器。</p>
+<div class="lab-switches"><label><input type="checkbox" data-fish> 线条游鱼动效</label><label><input type="checkbox" data-cursor> 鼠标星尘贴纸</label></div><p class="lab-hint" data-motion-hint></p>
+<div class="lab-actions" aria-label="选择主题"><button type="button" data-theme-choice="light">浅色</button><button type="button" data-theme-choice="dark">深色</button><button type="button" data-theme-choice="pink">胭脂粉</button></div><div class="lab-swatches" data-swatches aria-label="点击色卡复制 HEX 色值"></div><p class="lab-hint" role="status" data-copy-status></p></section>
+<section class="lab-card" aria-labelledby="writing-title"><span class="lab-number">实验 02 / WORDS</span><h2 id="writing-title">写作字数与阅读时长速算</h2><label for="lab-draft">放一段草稿在这里</label><textarea id="lab-draft" rows="7" placeholder="输入或粘贴文章草稿……"></textarea><p class="lab-hint">字符含空格与标点；段落以空行分隔，阅读按汉字 + 英文词共 350 字/分钟估算。草稿不会上传或保存。</p><dl class="lab-stats" data-stats></dl><div class="lab-actions"><button type="button" data-clear>一键清空</button><button type="button" data-copy-stats>复制统计摘要</button></div></section>
+<section class="lab-card" aria-labelledby="timer-title"><span class="lab-number">实验 03 / FOCUS</span><h2 id="timer-title">静读专注计时器</h2><p>可以打开左侧随身听，让一首老歌陪你读几页。</p><div class="lab-actions" aria-label="计时模式"><button type="button" data-minutes="25" aria-pressed="true">25 分钟专注</button><button type="button" data-minutes="15" aria-pressed="false">15 分钟短读</button><button type="button" data-minutes="5" aria-pressed="false">5 分钟小憩</button></div><div class="lab-time" data-time role="timer" aria-label="剩余时间">25:00</div><p role="status" data-timer-status>准备好了，就从这一页开始。</p><div class="lab-actions"><button type="button" data-start>开始</button><button type="button" data-pause disabled>暂停</button><button type="button" data-reset>重置</button></div><p class="lab-hint">离开此页会结束计时；后台标签页恢复时按实际经过的时间校准。</p></section></main>
 <aside class="site-sidebar site-sidebar--right" aria-label="日历与网站详情">
 <section class="sidebar-widget" data-clock aria-label="实时钟表">
 <h2>此刻</h2><time class="widget-clock" datetime="">--:--:--</time><p class="clock-date" data-clock-date></p><p class="clock-zone" data-clock-zone>当地时间 · 24小时制</p>
@@ -152,5 +150,6 @@
 <script src="../assets/js/calendar-engine.js?v=20261021-3" defer></script>
 <script src="../assets/js/calendar.js?v=20261021-3" defer></script>
 <script src="../assets/js/navigation.js?v=20261130-1" defer></script>
+<script src="lab.js?v=20261130-1" defer></script>
 </body>
 </html>
