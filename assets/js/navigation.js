@@ -87,7 +87,7 @@
         return src.origin === root.origin && (/\/assets\/js\/(categories|comments)\.js$/.test(src.pathname) || /\/games\/(snake|memory|story)\/(engine|game)\.js$/.test(src.pathname));
       });
       for (var module of modules) { if (id !== request) return; await script(module.href); }
-      main.querySelectorAll(".prose pre[data-lang]").forEach(function (pre) { pre.classList.add("has-lang"); var badge = document.createElement("span"); badge.className = "code-lang"; badge.textContent = pre.dataset.lang; pre.appendChild(badge); });
+      if (window.ZaiyeEnhancePost) window.ZaiyeEnhancePost();
       if (window.ZaiyeStats) window.ZaiyeStats();
       main.tabIndex = -1; main.focus({ preventScroll: true }); scrollToTarget(destination, position);
       document.dispatchEvent(new CustomEvent("site:after-navigate"));
