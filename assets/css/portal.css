@@ -1,3 +1,4 @@
+@font-face { font-family:"Zaiye Shoujin"; src:local("FZShouJinShu-S10S"),local("方正瘦金书简体"),local("HYShouJinShuJ"),local("汉仪瘦金书简"),local("DFShouJinGB-W3"); font-weight:400; font-style:normal; font-display:swap; }
 @font-face { font-family:"ZCOOL XiaoWei"; src:url("../fonts/ZCOOLXiaoWei-Regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
 :root { color-scheme:light; --bg:#f5f7f6; --bg-soft:#ecf1ed; --surface:#ffffff; --ink:#263c34; --muted:#62766c; --line:#d5e0d9; --accent:#38664f; --accent-soft:#e7f0e9; --button-ink:#ffffff; --danger:#a65a42; --shadow:0 8px 24px #264b3510; }
 [data-theme="dark"] { color-scheme:dark; --bg:#141c1b; --bg-soft:#1a2522; --surface:#202d28; --ink:#e5eee8; --muted:#acc0b3; --line:#3b5145; --accent:#a1cfb0; --accent-soft:#2b4134; --button-ink:#14251b; --danger:#e6ad91; --shadow:0 8px 24px #00000025; }
@@ -8,7 +9,7 @@
 body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.6 system-ui,sans-serif; }
 a { color:var(--accent); }
 h1,h2,p { margin:0 0 .6em; }
-h1 { font-family:"瘦金体","ShouJinTi","ZCOOL XiaoWei","Songti SC",serif; font-size:clamp(2rem,6vw,3.2rem); }
+h1 { font-family:"Zaiye Shoujin","瘦金体","ZCOOL XiaoWei","Songti SC",serif; font-size:clamp(2rem,6vw,3.2rem); }
 h2 { font-size:1.25rem; }
 .landing,.workspace { width:min(100% - 2rem,58rem); margin:auto; }
 .landing { text-align:center; padding:clamp(3rem,15vh,9rem) 0 3rem; }
@@ -52,7 +53,7 @@ button[type=submit] { background:var(--accent); color:var(--button-ink); border-
 
 .portal-stats-status { margin:.35rem 0 0; color:var(--muted); font-size:.8rem; }
 
-.entries strong { font-family:"瘦金体","ShouJinTi","ZCOOL XiaoWei","Songti SC",serif; font-weight:400; font-size:1.4rem; }
+.entries strong { font-family:"Zaiye Shoujin","瘦金体","ZCOOL XiaoWei","Songti SC",serif; font-weight:400; font-size:1.4rem; }
 .portal-topbar { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:.9rem; margin-bottom:2rem; font-size:.85rem; }
 .portal-topbar a { text-decoration:none; }
 .theme-chip { border-radius:2rem; font-size:.85rem; padding:.3rem .8rem; white-space:nowrap; }

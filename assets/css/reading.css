@@ -359,10 +359,11 @@ a.category-tag:hover { text-decoration: none; border-color: var(--accent); backg
 
 /* 阅读工具与归档搜索 */
 .prose pre[data-code-enhanced] { position: relative; padding-top: 44px; }
-.code-copy { position: absolute; top: 7px; right: 12px; padding: 3px 9px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--text-faint); font: 12px var(--font-sans); cursor: pointer; }
-.code-copy:hover { color: var(--accent); }
+.prose pre[data-code-enhanced] .code-lang { left: 16px; right: auto; top: 12px; }
+.code-copy { position: absolute; top: 8px; right: 12px; padding: 3px 9px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--text-faint); font: 12px var(--font-sans); cursor: pointer; }
+.code-copy:hover { color: var(--accent); border-color: var(--accent); }
 .post-toc { margin: 28px 0; padding: 18px 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-2); font-size: .9rem; }
-.post-toc > p { margin: 0 0 8px; font-weight: 600; }
+.post-toc > p, .post-toc > strong { display: block; margin: 0 0 8px; font-weight: 600; }
 .post-toc ol { margin: 0; padding-left: 20px; }
 .post-toc li { margin: 5px 0; }
 .post-toc__sub { margin-left: 20px !important; }
