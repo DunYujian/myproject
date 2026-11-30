@@ -83,4 +83,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .record-done { background:var(--bg-soft) !important; }
 .record-done h3 { color:var(--muted); text-decoration:line-through; }
 [data-message] { min-height:1.6em; color:var(--muted); }
-@media (prefers-reduced-motion:reduce) { .entries a { transition:none; } .entries a:hover { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .entries a { transition:none; } .entries a:hover { transform:none; } }.daily-quote figcaption{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.quote-next{margin-left:auto;font-size:.8rem;border-radius:2rem;padding:.2rem .7rem}.daily-quote blockquote{transition:opacity .18s ease,transform .18s ease}.daily-quote.is-changing blockquote{opacity:0;transform:translateY(4px)}@media(prefers-reduced-motion:reduce){.daily-quote blockquote{transition:none}}
