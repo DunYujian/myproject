@@ -1341,6 +1341,16 @@
       min-height: 40px;
     }
 
+    .site-return-link {
+      color: inherit;
+      font-size: 12px;
+      padding: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .site-return-link:hover { text-decoration: underline; }
+
     .corner-actions {
       display: flex;
       justify-content: flex-end;
@@ -5629,6 +5639,7 @@
 
       <section class="corner-block">
         <div class="corner-actions">
+          <a class="site-return-link" href="../">← 工具</a>
           <div class="menu-anchor">
             <button id="system-menu-btn" class="icon-btn" title="System Menu">&#9776;</button>
             <div id="system-menu" class="floating-menu">
@@ -5654,6 +5665,10 @@
                 <span class="menu-config-warning">此操作会丢失当前设置</span>
                 <button id="confirm-user-config-btn" class="danger-btn" type="button">确认</button>
                 <button id="cancel-user-config-btn" type="button">取消</button>
+              </div>
+              <div class="menu-link-row">
+                <a href="../">工具列表</a>
+                <a href="../../">小站入口</a>
               </div>
               <div class="menu-link-row">
                 <a href="https://docs.qq.com/form/page/DU1B2RWVyZnJERHdq" target="_blank" rel="noreferrer">问题反馈</a>
