@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>当一个 Agent 指挥另一个 Agent：双路并行升级这座小站的实录 · 再也的小站</title>
+  <meta name="description" content="从 CLI 调度、会话纠偏到 Git Worktree 文件边界，记录双路协作升级静态小站的方法。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/reading.css?v=20261130-1">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!["light", "dark", "pink"].includes(t)) {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+<meta name="categories" content="学习,工作">
+<link rel="preload" href="../assets/fonts/ZCOOLXiaoWei-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fish.css?v=20261019-1">
+<link rel="stylesheet" href="../assets/css/widgets.css?v=20261105-5">
+<link rel="stylesheet" href="../assets/css/music.css?v=20261021-2">
+<link rel="stylesheet" href="../assets/css/comments.css?v=20261022-1">
+</head>
+
+<body data-page="post">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" aria-label="再也的小站首页" href="../blog.html">
+        <span>再也的小站</span>
+      </a>
+
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换主题" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+        <span class="theme-toggle__label">深色</span>
+      </button>
+
+      <button class="icon-btn nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+      <a href="../" data-portal-link>入口</a>
+        <a href="../blog.html" data-nav="home">首页</a>
+        <a href="../posts/index.html" data-nav="posts">文章</a>
+        <a href="../about.html" data-nav="about">关于</a>
+        <a href="../games.html" data-nav="games">游戏</a>
+        <a href="../test/" data-nav="test">测试</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="site-layout">
+<aside class="site-sidebar site-sidebar--left" aria-label="音乐侧栏"><section class="sidebar-widget"><h2>听点音乐</h2><aside class="music-section wrap" aria-label="音乐播放器">
+<details class="music-player music-player--custom" data-music-player open>
+<summary><span>随身听</span><span class="music-track-count" data-music-count>载入中</span><span class="music-player__expand" aria-hidden="true">＋</span></summary>
+<div class="music-player__body">
+<div class="music-now"><div class="music-record" aria-hidden="true"><span>鱼</span></div><div class="music-now__text"><p class="music-title" data-music-title>等一首歌</p><p class="music-artist" data-music-artist>让旋律陪你读一会儿</p></div></div>
+<p class="music-player__status" data-music-status role="status">正在读取歌单…</p>
+<audio preload="none" data-music-audio></audio>
+<div data-music-controls hidden>
+<label class="sr-only" for="music-seek">播放进度</label><input class="music-range music-seek" id="music-seek" data-music-seek type="range" min="0" max="100" value="0" step="0.1" disabled>
+<div class="music-times"><span data-music-elapsed>0:00</span><span data-music-duration>--:--</span></div>
+<div class="music-transport">
+<button type="button" data-music-previous aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
+<button class="music-play" type="button" data-music-play aria-label="播放" title="播放"><svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<button type="button" data-music-next aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+</div>
+<div class="music-volume-row"><button type="button" data-music-mute aria-label="静音" title="静音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4ZM17 8c3 2 3 6 0 8"/><path class="music-mute-cross" d="m17 9 5 6m0-6-5 6"/></svg></button><label class="sr-only" for="music-volume">音量</label><input class="music-range" id="music-volume" data-music-volume type="range" min="0" max="1" value="0.7" step="0.01"><span data-music-volume-label>70%</span></div>
+<div class="music-options"><button type="button" data-music-mode>列表循环</button><button type="button" data-music-list-toggle aria-expanded="false" aria-controls="music-track-list">歌单 ↓</button></div>
+<ol class="music-track-list" id="music-track-list" data-music-list hidden aria-label="播放列表"></ol>
+</div>
+<button type="button" class="music-retry" data-music-retry hidden>重新加载歌单</button>
+<noscript><p>启用 JavaScript 后可使用音乐播放器。</p></noscript>
+</div></details></aside><p class="sidebar-caption">让旋律陪你读一会儿。</p></section></aside>
+<main id="main">
+    <article class="post">
+      <div class="wrap">
+        <!-- ============ 文章头：标题 / 日期 / 阅读时间 / 标签 ============ -->
+        <header class="post__head"><span class="kicker">学习 / 工作</span><h1>当一个 Agent 指挥另一个 Agent：双路并行升级这座小站的实录</h1><div class="post__meta"><time datetime="2026-11-30">2026-11-30</time><span>约 4 分钟读完</span><ul class="tags"><li><span class="tag">Codex</span></li><li><span class="tag">Agent</span></li><li><span class="tag">建站</span></li></ul><a class="post-comments-jump" href="#comments-title">评论 ↓</a></div><nav class="post-categories" aria-label="文章分类"><a class="category-tag" href="index.html?category=%E5%AD%A6%E4%B9%A0">学习</a><a class="category-tag" href="index.html?category=%E5%B7%A5%E4%BD%9C">工作</a></nav></header>
+
+        <!-- ============ 正文：往这里写内容 ============ -->
+        <div class="prose"><p>这次升级把门户、文章后台和博客内容拆成两路，在独立工作树里推进。主控先写规格，再把限定文件交给执行 Agent。本文记录这套闭环的组织方法；命令是可改路径复用的示例，合并结果以实际 diff 和校验为准。上一篇 <a href="codex-origin-paper-figures.html">用 Codex 接入 Origin</a> 处理科研作图，这一篇转向工程协作。</p>
+<h2>一、主控架构师与执行工人的闭环</h2>
+<p>主控负责目标、接口和验收，工人负责读代码、修改与自检。规格应写明允许修改和禁止触碰的文件，以及可观察的完成条件。“归档七篇、RSS 七个 item”比“完善博客”更容易验收。</p>
+<p>用非交互 exec 下发，保留会话标识；发现遗漏时通过 resume 带回具体差异。纠偏写成“计时器切页后仍在运行，请清理监听器”，沿已有上下文修复。最后主控独立查看 git diff，核对文件边界、功能和资源链接。</p>
+<pre><code>codex exec --json "按规格修改限定文件，完成后自检"
+codex exec resume THREAD_ID "修复验收发现的遗漏"
+git diff --stat
+git diff --check</code></pre>
+<p>每轮同时检查退出码与失败事件，标准错误和 JSON 输出分开保存。输出摘要用于定位，仓库变化才是交付物。</p>
+<h2>二、Windows 调度的三个实战细节</h2>
+<p>商店包升级会改变版本目录。先从注册包的 InstallLocation 找候选，再验证可执行文件，避免写死版本号。包名以本机安装结果为准：</p>
+<pre><code>$pkg = Get-AppxPackage "*Codex*" | Select-Object -First 1
+if (-not $pkg) { throw "未找到安装包，请核对本机包名" }
+$cli = Get-ChildItem -LiteralPath $pkg.InstallLocation -Filter codex.exe -Recurse |
+  Select-Object -First 1 -ExpandProperty FullName
+if (-not $cli) { throw "包内未找到 CLI" }</code></pre>
+<p>中文规格通过无 BOM UTF-8 标准输入传递，避开命令行引号与旧版 PowerShell 默认编码。提示参数用短横线，完整正文只走管道：</p>
+<pre><code>$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = $cli
+$psi.Arguments = "exec --json -"
+$psi.WorkingDirectory = (Get-Location).Path
+$psi.UseShellExecute = $false
+$psi.RedirectStandardInput = $true
+$psi.StandardInputEncoding = New-Object System.Text.UTF8Encoding($false)
+$p = [System.Diagnostics.Process]::Start($psi)
+$p.StandardInput.Write([IO.File]::ReadAllText("task.txt"))
+$p.StandardInput.Close()
+$p.WaitForExit()
+if ($p.ExitCode -ne 0) { throw "执行失败" }</code></pre>
+<p>示例让输出直接显示；正式封装时异步消费输出，避免缓冲区写满互等。JSONL 逐行解析，从 thread.started 提取 thread_id。续跑时也核对返回标识，防止纠偏落到新会话。</p>
+<pre><code>function threadId(lines) {
+  for (const line of lines) {
+    const event = JSON.parse(line);
+    if (event.type === "thread.started") return event.thread_id;
+  }
+  throw new Error("缺少会话标识");
+}</code></pre>
+<h2>三、用 Worktree 划开文件边界</h2>
+<p>并发的关键是写入集合互不相交。这次门户和后台归一路，关于页、实验室与文章索引归另一路。共享脚本明确交给一方，另一方只读。创建工作树前确认基线干净，在规格中重复列出边界。</p>
+<pre><code>git worktree add ../wt-portal -b feature/portal
+git worktree add ../wt-content -b feature/content
+git -C ../wt-content diff --name-only</code></pre>
+<p>文件正交能减少文本冲突，功能仍要联合验收：缓存版本、导航白名单和后台文章格式必须对齐。主控收回结果后，再检查跨页音乐、主题和索引，确认整体体验。</p>
+<p>交接时可以列一张小表：每一路的写入文件、依赖接口和验收命令。比如实验室依赖主题按钮的现有行为，后台依赖文章元数据和 Markdown 源的约定；这两处都应在开工前写清。遇到新需求涉及边界外文件，先由主控调整归属，再让执行者继续，避免双方顺手改动同一处。</p>
+<p>验收也要拆成两层。工人运行语法与链接检查，主控再看页面行为和内容是否符合规格。测试通过只能说明对应条件成立：七篇文章的数量检查不能替代分类计数，脚本语法正确也不能证明切页后的监听器已经释放。给每条要求配一个观察点，遗漏才会更早暴露。</p>
+<h2>四、静态站的无服务器文章后台</h2>
+<p>GitHub Pages 继续托管静态文件，浏览器后台通过 Git Data API 发布。读取分支头及对应 tree，基于同一份文章集合生成 HTML、归档、RSS 和 Sitemap；创建 blob 后，把全部路径变化放进一个 tree，再创建一个 commit，最后非强制更新分支引用。删除条目的 sha 设为 null。</p>
+<pre><code>// 各 SHA 来自前序 API 响应；索引文件也加入同一个 tree
+const treeBody = {
+  base_tree: baseTree,
+  tree: [{ path: "posts/new.html", mode: "100644", type: "blob", sha: blobSha }]
+};
+const commitBody = { message: "更新文章与索引", tree: newTreeSha, parents: [headSha] };
+const refBody = { sha: newCommitSha, force: false };</code></pre>
+<p>原子性发生在分支引用指向新提交时，读者看到一整套版本。若分支已前进，重新读取并生成，避免覆盖新文章。令牌只授予目标仓库所需权限，不写进页面或日志；Markdown 源随文章保存，让下次编辑有稳定入口。</p>
+<p>这套协作把规划、执行、纠偏和验收接起来，也把“完成”落到可检查的文件上。范围清晰，主控才能把精力放在接口与整体体验。</p>
+<h2>参考</h2>
+<p><a href="https://learn.chatgpt.com/docs/non-interactive-mode">Codex 非交互模式</a> · <a href="https://docs.github.com/en/rest/git/trees">GitHub Git Trees API</a></p></div><footer class="post__foot"><a href="index.html" class="btn btn--ghost">← 返回文章列表</a></footer>
+
+        <!-- ============ 上一篇 / 下一篇：没有就整段删掉 ============ -->
+        <nav class="post-nav" aria-label="文章翻页"><a class="next" href="slow-corner-on-the-web.html"><span>下一篇</span>在算法推荐之外，留一个慢慢逛的角落</a></nav>
+
+        <section class="post-comments" aria-labelledby="comments-title" data-comments-section>
+  <div class="comments-heading"><h2 id="comments-title">评论</h2><span>读到这里，聊两句吧</span></div>
+  <p class="post-comments__hint">使用 GitHub 账号登录后即可发表评论，支持 Markdown。评论会公开展示。</p>
+  <div class="comments-card" data-comments-card>
+    <div class="comments-status" data-comments-status role="status" aria-live="polite">滚动到这里时自动加载，也可以点击下方按钮。</div>
+    <div class="comments-skeleton" data-comments-skeleton hidden aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="comments-actions"><button class="btn btn--primary btn--sm" type="button" data-comments-load aria-controls="comments-thread" aria-expanded="false">加载评论</button><a class="comments-github" data-comments-github href="https://github.com/DunYujian/myproject/issues" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a></div>
+    <p class="comments-network" data-comments-network hidden>连接较慢时，可以直接前往 GitHub 参与讨论。</p>
+    <div id="comments-thread" class="comments-thread" data-comments hidden></div>
+  </div>
+  <noscript><p>请启用 JavaScript 加载评论，或前往 <a href="https://github.com/DunYujian/myproject/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 参与讨论。</p></noscript>
+</section>
+      </div>
+    <script type="text/markdown" id="zaiye-md-source">
+这次升级把门户、文章后台和博客内容拆成两路，在独立工作树里推进。主控先写规格，再把限定文件交给执行 Agent。本文记录这套闭环的组织方法；命令是可改路径复用的示例，合并结果以实际 diff 和校验为准。上一篇 [用 Codex 接入 Origin](codex-origin-paper-figures.html) 处理科研作图，这一篇转向工程协作。
+
+## 一、主控架构师与执行工人的闭环
+
+主控负责目标、接口和验收，工人负责读代码、修改与自检。规格应写明允许修改和禁止触碰的文件，以及可观察的完成条件。“归档七篇、RSS 七个 item”比“完善博客”更容易验收。
+
+用非交互 exec 下发，保留会话标识；发现遗漏时通过 resume 带回具体差异。纠偏写成“计时器切页后仍在运行，请清理监听器”，沿已有上下文修复。最后主控独立查看 git diff，核对文件边界、功能和资源链接。
+
+```powershell
+codex exec --json "按规格修改限定文件，完成后自检"
+codex exec resume THREAD_ID "修复验收发现的遗漏"
+git diff --stat
+git diff --check
+```
+
+每轮同时检查退出码与失败事件，标准错误和 JSON 输出分开保存。输出摘要用于定位，仓库变化才是交付物。
+
+## 二、Windows 调度的三个实战细节
+
+商店包升级会改变版本目录。先从注册包的 InstallLocation 找候选，再验证可执行文件，避免写死版本号。包名以本机安装结果为准：
+
+```powershell
+$pkg = Get-AppxPackage "*Codex*" | Select-Object -First 1
+if (-not $pkg) { throw "未找到安装包，请核对本机包名" }
+$cli = Get-ChildItem -LiteralPath $pkg.InstallLocation -Filter codex.exe -Recurse |
+  Select-Object -First 1 -ExpandProperty FullName
+if (-not $cli) { throw "包内未找到 CLI" }
+```
+
+中文规格通过无 BOM UTF-8 标准输入传递，避开命令行引号与旧版 PowerShell 默认编码。提示参数用短横线，完整正文只走管道：
+
+```powershell
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = $cli
+$psi.Arguments = "exec --json -"
+$psi.WorkingDirectory = (Get-Location).Path
+$psi.UseShellExecute = $false
+$psi.RedirectStandardInput = $true
+$psi.StandardInputEncoding = New-Object System.Text.UTF8Encoding($false)
+$p = [System.Diagnostics.Process]::Start($psi)
+$p.StandardInput.Write([IO.File]::ReadAllText("task.txt"))
+$p.StandardInput.Close()
+$p.WaitForExit()
+if ($p.ExitCode -ne 0) { throw "执行失败" }
+```
+
+示例让输出直接显示；正式封装时异步消费输出，避免缓冲区写满互等。JSONL 逐行解析，从 thread.started 提取 thread_id。续跑时也核对返回标识，防止纠偏落到新会话。
+
+```javascript
+function threadId(lines) {
+  for (const line of lines) {
+    const event = JSON.parse(line);
+    if (event.type === "thread.started") return event.thread_id;
+  }
+  throw new Error("缺少会话标识");
+}
+```
+
+## 三、用 Worktree 划开文件边界
+
+并发的关键是写入集合互不相交。这次门户和后台归一路，关于页、实验室与文章索引归另一路。共享脚本明确交给一方，另一方只读。创建工作树前确认基线干净，在规格中重复列出边界。
+
+```bash
+git worktree add ../wt-portal -b feature/portal
+git worktree add ../wt-content -b feature/content
+git -C ../wt-content diff --name-only
+```
+
+文件正交能减少文本冲突，功能仍要联合验收：缓存版本、导航白名单和后台文章格式必须对齐。主控收回结果后，再检查跨页音乐、主题和索引，确认整体体验。
+
+交接时可以列一张小表：每一路的写入文件、依赖接口和验收命令。比如实验室依赖主题按钮的现有行为，后台依赖文章元数据和 Markdown 源的约定；这两处都应在开工前写清。遇到新需求涉及边界外文件，先由主控调整归属，再让执行者继续，避免双方顺手改动同一处。
+
+验收也要拆成两层。工人运行语法与链接检查，主控再看页面行为和内容是否符合规格。测试通过只能说明对应条件成立：七篇文章的数量检查不能替代分类计数，脚本语法正确也不能证明切页后的监听器已经释放。给每条要求配一个观察点，遗漏才会更早暴露。
+
+## 四、静态站的无服务器文章后台
+
+GitHub Pages 继续托管静态文件，浏览器后台通过 Git Data API 发布。读取分支头及对应 tree，基于同一份文章集合生成 HTML、归档、RSS 和 Sitemap；创建 blob 后，把全部路径变化放进一个 tree，再创建一个 commit，最后非强制更新分支引用。删除条目的 sha 设为 null。
+
+```javascript
+// 各 SHA 来自前序 API 响应；索引文件也加入同一个 tree
+const treeBody = {
+  base_tree: baseTree,
+  tree: [{ path: "posts/new.html", mode: "100644", type: "blob", sha: blobSha }]
+};
+const commitBody = { message: "更新文章与索引", tree: newTreeSha, parents: [headSha] };
+const refBody = { sha: newCommitSha, force: false };
+```
+
+原子性发生在分支引用指向新提交时，读者看到一整套版本。若分支已前进，重新读取并生成，避免覆盖新文章。令牌只授予目标仓库所需权限，不写进页面或日志；Markdown 源随文章保存，让下次编辑有稳定入口。
+
+这套协作把规划、执行、纠偏和验收接起来，也把“完成”落到可检查的文件上。范围清晰，主控才能把精力放在接口与整体体验。
+
+## 参考
+
+[Codex 非交互模式](https://learn.chatgpt.com/docs/non-interactive-mode) · [GitHub Git Trees API](https://docs.github.com/en/rest/git/trees)
+</script>
+</article>
+  </main>
+<aside class="site-sidebar site-sidebar--right" aria-label="日历与网站详情">
+<section class="sidebar-widget" data-clock aria-label="实时钟表">
+<h2>此刻</h2><time class="widget-clock" datetime="">--:--:--</time><p class="clock-date" data-clock-date></p><p class="clock-zone" data-clock-zone>当地时间 · 24小时制</p>
+</section>
+<section class="sidebar-widget calendar-widget" data-calendar>
+<h2>日历</h2>
+<div class="calendar-toolbar"><button type="button" data-calendar-step="-1" aria-label="上个月">‹</button><span class="calendar-label" data-calendar-label aria-live="polite"></span><button type="button" data-calendar-step="1" aria-label="下个月">›</button></div>
+<table class="widget-calendar" aria-label="公历与农历"><thead><tr><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr></thead><tbody></tbody></table>
+<div class="calendar-detail" aria-live="polite"><p data-calendar-date></p><p data-calendar-lunar></p><p class="calendar-festival" data-calendar-festival></p></div>
+<div class="calendar-footer"><span>点击日期查看 · 农历/节日</span><button type="button" class="calendar-today" data-calendar-today>今天</button></div>
+<details class="calendar-events"><summary>本月节日</summary><ul data-calendar-events></ul><p data-calendar-events-empty>本月暂无收录的节日。</p></details>
+<noscript><p>启用 JavaScript 后显示日历。</p></noscript>
+</section>
+<section class="sidebar-widget" data-site-facts><h2>网站详情</h2><dl class="site-facts">
+<div><dt>站点</dt><dd>再也的小站</dd></div><div><dt>作者</dt><dd>再也</dd></div>
+<div><dt>文章</dt><dd><a href="../posts/index.html" data-site-posts>查看归档 →</a></dd></div>
+<div><dt>分类</dt><dd><a href="../posts/index.html" data-site-categories>查看分类 →</a></dd></div>
+<div><dt>最近发表</dt><dd data-site-latest>—</dd></div>
+<div class="site-fact-stat" id="busuanzi_container_site_uv"><dt>访客数</dt><dd><span id="busuanzi_value_site_uv">—</span> 人</dd></div>
+<div class="site-fact-stat" id="busuanzi_container_site_pv"><dt>浏览量</dt><dd><span id="busuanzi_value_site_pv">—</span> 次</dd></div>
+</dl><p class="sidebar-caption">访问统计由不蒜子提供，未加载时显示 —。</p></section></aside>
+</div>
+
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> 再也的小站</p>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="../posts/index.html">文章</a>
+        <a href="../about.html">关于</a>
+        <a href="https://github.com/DunYujian" rel="me noopener">GitHub · 再也</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261130-1" defer></script>
+  <script src="../assets/js/comments.js?v=20261130-1" defer></script>
+  <script src="../assets/js/music.js?v=20261130-1" defer></script>
+  <script src="../assets/js/fish.js?v=20261130-1" defer></script>
+  <script src="../assets/js/stats.js?v=20261130-1" defer></script>
+  <script src="../assets/js/widgets.js?v=20261130-1" defer></script>
+<script src="../assets/js/calendar-engine.js?v=20261130-1" defer></script>
+<script src="../assets/js/calendar.js?v=20261130-1" defer></script>
+<script src="../assets/js/navigation.js?v=20261130-1" defer></script>
+<script defer src="../assets/js/cursor-hearts.js?v=20261130-1"></script>
+</body>
+</html>

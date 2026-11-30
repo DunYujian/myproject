@@ -122,7 +122,7 @@ def generated(posts):
     for path in sorted(paths):
         node = ET.SubElement(sitemap, f"{{{SM}}}url")
         ET.SubElement(node, f"{{{SM}}}loc").text = SITE + ("/" if path == "index.html" else "/" + path)
-    return {"feed.xml": xml_bytes(rss), "sitemap.xml": xml_bytes(sitemap), "robots.txt": ("User-agent: *\nAllow: /\n\nSitemap: " + SITE + "/sitemap.xml\n").encode("utf-8")}
+    return {"feed.xml": xml_bytes(rss), "sitemap.xml": xml_bytes(sitemap), "robots.txt": ("User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE + "/sitemap.xml\n").encode("utf-8")}
 
 
 def listing(post):

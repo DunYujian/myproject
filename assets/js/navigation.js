@@ -84,7 +84,7 @@
       else history.pushState({ zaiyeScroll: [0, 0] }, "", destination.href);
       active = destination;
       var modules = Array.from(doc.querySelectorAll("script[src]")).map(function (node) { return new URL(node.getAttribute("src"), destination.href); }).filter(function (src) {
-        return src.origin === root.origin && (/\/assets\/js\/(categories|comments)\.js$/.test(src.pathname) || /\/games\/(snake|memory|story)\/(engine|game)\.js$/.test(src.pathname));
+        return src.origin === root.origin && (/(?:\/assets\/js\/(?:categories|comments)|\/test\/lab)\.js$/.test(src.pathname) || /\/games\/(snake|memory|story)\/(engine|game)\.js$/.test(src.pathname));
       });
       for (var module of modules) { if (id !== request) return; await script(module.href); }
       if (window.ZaiyeEnhancePost) window.ZaiyeEnhancePost();

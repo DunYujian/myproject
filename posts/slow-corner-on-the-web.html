@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>在算法推荐之外，留一个慢慢逛的角落 · 再也的小站</title>
+  <meta name="description" content="在刷不完的信息流之外，留存真正用过的技术、读过的书和片刻心情。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/reading.css?v=20261130-1">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!["light", "dark", "pink"].includes(t)) {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+<meta name="categories" content="生活,闲谈,小叙">
+<link rel="preload" href="../assets/fonts/ZCOOLXiaoWei-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fish.css?v=20261019-1">
+<link rel="stylesheet" href="../assets/css/widgets.css?v=20261105-5">
+<link rel="stylesheet" href="../assets/css/music.css?v=20261021-2">
+<link rel="stylesheet" href="../assets/css/comments.css?v=20261022-1">
+</head>
+
+<body data-page="post">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" aria-label="再也的小站首页" href="../blog.html">
+        <span>再也的小站</span>
+      </a>
+
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换主题" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+        <span class="theme-toggle__label">深色</span>
+      </button>
+
+      <button class="icon-btn nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+      <a href="../" data-portal-link>入口</a>
+        <a href="../blog.html" data-nav="home">首页</a>
+        <a href="../posts/index.html" data-nav="posts">文章</a>
+        <a href="../about.html" data-nav="about">关于</a>
+        <a href="../games.html" data-nav="games">游戏</a>
+        <a href="../test/" data-nav="test">测试</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="site-layout">
+<aside class="site-sidebar site-sidebar--left" aria-label="音乐侧栏"><section class="sidebar-widget"><h2>听点音乐</h2><aside class="music-section wrap" aria-label="音乐播放器">
+<details class="music-player music-player--custom" data-music-player open>
+<summary><span>随身听</span><span class="music-track-count" data-music-count>载入中</span><span class="music-player__expand" aria-hidden="true">＋</span></summary>
+<div class="music-player__body">
+<div class="music-now"><div class="music-record" aria-hidden="true"><span>鱼</span></div><div class="music-now__text"><p class="music-title" data-music-title>等一首歌</p><p class="music-artist" data-music-artist>让旋律陪你读一会儿</p></div></div>
+<p class="music-player__status" data-music-status role="status">正在读取歌单…</p>
+<audio preload="none" data-music-audio></audio>
+<div data-music-controls hidden>
+<label class="sr-only" for="music-seek">播放进度</label><input class="music-range music-seek" id="music-seek" data-music-seek type="range" min="0" max="100" value="0" step="0.1" disabled>
+<div class="music-times"><span data-music-elapsed>0:00</span><span data-music-duration>--:--</span></div>
+<div class="music-transport">
+<button type="button" data-music-previous aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
+<button class="music-play" type="button" data-music-play aria-label="播放" title="播放"><svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<button type="button" data-music-next aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+</div>
+<div class="music-volume-row"><button type="button" data-music-mute aria-label="静音" title="静音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4ZM17 8c3 2 3 6 0 8"/><path class="music-mute-cross" d="m17 9 5 6m0-6-5 6"/></svg></button><label class="sr-only" for="music-volume">音量</label><input class="music-range" id="music-volume" data-music-volume type="range" min="0" max="1" value="0.7" step="0.01"><span data-music-volume-label>70%</span></div>
+<div class="music-options"><button type="button" data-music-mode>列表循环</button><button type="button" data-music-list-toggle aria-expanded="false" aria-controls="music-track-list">歌单 ↓</button></div>
+<ol class="music-track-list" id="music-track-list" data-music-list hidden aria-label="播放列表"></ol>
+</div>
+<button type="button" class="music-retry" data-music-retry hidden>重新加载歌单</button>
+<noscript><p>启用 JavaScript 后可使用音乐播放器。</p></noscript>
+</div></details></aside><p class="sidebar-caption">让旋律陪你读一会儿。</p></section></aside>
+<main id="main">
+    <article class="post">
+      <div class="wrap">
+        <!-- ============ 文章头：标题 / 日期 / 阅读时间 / 标签 ============ -->
+        <header class="post__head"><span class="kicker">生活 / 闲谈 / 小叙</span><h1>在算法推荐之外，留一个慢慢逛的角落</h1><div class="post__meta"><time datetime="2026-11-16">2026-11-16</time><span>约 3 分钟读完</span><ul class="tags"><li><span class="tag">日常</span></li><li><span class="tag">随笔</span></li></ul><a class="post-comments-jump" href="#comments-title">评论 ↓</a></div><nav class="post-categories" aria-label="文章分类"><a class="category-tag" href="index.html?category=%E7%94%9F%E6%B4%BB">生活</a><a class="category-tag" href="index.html?category=%E9%97%B2%E8%B0%88">闲谈</a><a class="category-tag" href="index.html?category=%E5%B0%8F%E5%8F%99">小叙</a></nav></header>
+
+        <!-- ============ 正文：往这里写内容 ============ -->
+        <div class="prose"><p>打开浏览器时，我常常忘了自己原本要找什么。一条消息接着一段视频，手指已经滑了几屏，刚才的问题却还留在原地。信息流很会接住下一次点击，偶尔也让人丢掉了停下来的理由。</p>
+<p>所以我想留一个可以慢慢逛的角落。打开它，没有弹窗催着订阅，也没有自动跳到下一条的倒计时。左侧放几首怀旧老歌，角落里几条线条小鱼慢慢游。你可以先读一段，也可以什么都不点，只听完一首歌。</p>
+<h2>把用过的东西留下</h2>
+<p>这里的技术笔记，最好从一个具体问题开始：按键为什么会连着触发，串口里的数据怎样变成波形，一组实验数据如何画成能放进论文的图。解决时绕过的弯路，比整理得漂亮的术语更值得留下。过几个月再碰到同一个问题，我希望自己能顺着记录重新做出来。</p>
+<p>写下来也会暴露遗漏。截图里看不清的参数，代码里默认存在的文件，只有当时那个窗口才有的设置，都会在重读时浮出来。于是文章有时需要回来补一行，或者把失效的链接换掉。这种维护很琐碎，却让我觉得这些文字仍然和生活连着。</p>
+<h2>给零散心情一个位置</h2>
+<p>读书和日常也一样。有些句子读到时停了一会儿，几天后就只剩一个模糊印象；有些傍晚没有特别的事情，只是觉得风很舒服。如果总等到形成完整观点才记录，许多片刻就会悄悄过去。小站里的闲谈可以短一点，留住当时真正想说的几句话就够了。</p>
+<p>老歌也是这种提醒。熟悉的前奏响起来，记忆往往比歌词先到。跨页时音乐继续播放，好像从书桌走到窗边，屋里的收音机还开着。我喜欢这样的连续感：页面可以换，刚才那一点安静可以接着留下。</p>
+<h2>慢慢逛，也慢慢修</h2>
+<p>用静态页面维护这个地方，带来一种很具体的踏实。文章就是文件，颜色就是几行变量，改错了可以沿着版本记录找回来。偶尔添一个小游戏，或给工具补一个按钮，都是因为自己恰好想用。小鱼游得慢一点，文字的行距松一点，也都可以一点点调整。</p>
+<p>我希望这里积攒的是有来处的内容：真正试过的技术，认真翻过的书，以及愿意留给未来自己的心情。下一篇什么时候出现，就等下一个值得记录的问题来。你若碰巧路过，愿这里有一段文字、一首歌，能让你舒服地待上一小会儿。</p></div><footer class="post__foot"><a href="index.html" class="btn btn--ghost">← 返回文章列表</a></footer>
+
+        <!-- ============ 上一篇 / 下一篇：没有就整段删掉 ============ -->
+        <nav class="post-nav" aria-label="文章翻页"><a class="prev" href="multi-agent-codex-orchestration.html"><span>上一篇</span>当一个 Agent 指挥另一个 Agent：双路并行升级这座小站的实录</a><a class="next" href="codex-origin-paper-figures.html"><span>下一篇</span>用 Codex 接入 Origin：从数据到精美论文图表</a></nav>
+
+        <section class="post-comments" aria-labelledby="comments-title" data-comments-section>
+  <div class="comments-heading"><h2 id="comments-title">评论</h2><span>读到这里，聊两句吧</span></div>
+  <p class="post-comments__hint">使用 GitHub 账号登录后即可发表评论，支持 Markdown。评论会公开展示。</p>
+  <div class="comments-card" data-comments-card>
+    <div class="comments-status" data-comments-status role="status" aria-live="polite">滚动到这里时自动加载，也可以点击下方按钮。</div>
+    <div class="comments-skeleton" data-comments-skeleton hidden aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="comments-actions"><button class="btn btn--primary btn--sm" type="button" data-comments-load aria-controls="comments-thread" aria-expanded="false">加载评论</button><a class="comments-github" data-comments-github href="https://github.com/DunYujian/myproject/issues" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a></div>
+    <p class="comments-network" data-comments-network hidden>连接较慢时，可以直接前往 GitHub 参与讨论。</p>
+    <div id="comments-thread" class="comments-thread" data-comments hidden></div>
+  </div>
+  <noscript><p>请启用 JavaScript 加载评论，或前往 <a href="https://github.com/DunYujian/myproject/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 参与讨论。</p></noscript>
+</section>
+      </div>
+    <script type="text/markdown" id="zaiye-md-source">
+打开浏览器时，我常常忘了自己原本要找什么。一条消息接着一段视频，手指已经滑了几屏，刚才的问题却还留在原地。信息流很会接住下一次点击，偶尔也让人丢掉了停下来的理由。
+
+所以我想留一个可以慢慢逛的角落。打开它，没有弹窗催着订阅，也没有自动跳到下一条的倒计时。左侧放几首怀旧老歌，角落里几条线条小鱼慢慢游。你可以先读一段，也可以什么都不点，只听完一首歌。
+
+## 把用过的东西留下
+
+这里的技术笔记，最好从一个具体问题开始：按键为什么会连着触发，串口里的数据怎样变成波形，一组实验数据如何画成能放进论文的图。解决时绕过的弯路，比整理得漂亮的术语更值得留下。过几个月再碰到同一个问题，我希望自己能顺着记录重新做出来。
+
+写下来也会暴露遗漏。截图里看不清的参数，代码里默认存在的文件，只有当时那个窗口才有的设置，都会在重读时浮出来。于是文章有时需要回来补一行，或者把失效的链接换掉。这种维护很琐碎，却让我觉得这些文字仍然和生活连着。
+
+## 给零散心情一个位置
+
+读书和日常也一样。有些句子读到时停了一会儿，几天后就只剩一个模糊印象；有些傍晚没有特别的事情，只是觉得风很舒服。如果总等到形成完整观点才记录，许多片刻就会悄悄过去。小站里的闲谈可以短一点，留住当时真正想说的几句话就够了。
+
+老歌也是这种提醒。熟悉的前奏响起来，记忆往往比歌词先到。跨页时音乐继续播放，好像从书桌走到窗边，屋里的收音机还开着。我喜欢这样的连续感：页面可以换，刚才那一点安静可以接着留下。
+
+## 慢慢逛，也慢慢修
+
+用静态页面维护这个地方，带来一种很具体的踏实。文章就是文件，颜色就是几行变量，改错了可以沿着版本记录找回来。偶尔添一个小游戏，或给工具补一个按钮，都是因为自己恰好想用。小鱼游得慢一点，文字的行距松一点，也都可以一点点调整。
+
+我希望这里积攒的是有来处的内容：真正试过的技术，认真翻过的书，以及愿意留给未来自己的心情。下一篇什么时候出现，就等下一个值得记录的问题来。你若碰巧路过，愿这里有一段文字、一首歌，能让你舒服地待上一小会儿。
+</script>
+</article>
+  </main>
+<aside class="site-sidebar site-sidebar--right" aria-label="日历与网站详情">
+<section class="sidebar-widget" data-clock aria-label="实时钟表">
+<h2>此刻</h2><time class="widget-clock" datetime="">--:--:--</time><p class="clock-date" data-clock-date></p><p class="clock-zone" data-clock-zone>当地时间 · 24小时制</p>
+</section>
+<section class="sidebar-widget calendar-widget" data-calendar>
+<h2>日历</h2>
+<div class="calendar-toolbar"><button type="button" data-calendar-step="-1" aria-label="上个月">‹</button><span class="calendar-label" data-calendar-label aria-live="polite"></span><button type="button" data-calendar-step="1" aria-label="下个月">›</button></div>
+<table class="widget-calendar" aria-label="公历与农历"><thead><tr><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr></thead><tbody></tbody></table>
+<div class="calendar-detail" aria-live="polite"><p data-calendar-date></p><p data-calendar-lunar></p><p class="calendar-festival" data-calendar-festival></p></div>
+<div class="calendar-footer"><span>点击日期查看 · 农历/节日</span><button type="button" class="calendar-today" data-calendar-today>今天</button></div>
+<details class="calendar-events"><summary>本月节日</summary><ul data-calendar-events></ul><p data-calendar-events-empty>本月暂无收录的节日。</p></details>
+<noscript><p>启用 JavaScript 后显示日历。</p></noscript>
+</section>
+<section class="sidebar-widget" data-site-facts><h2>网站详情</h2><dl class="site-facts">
+<div><dt>站点</dt><dd>再也的小站</dd></div><div><dt>作者</dt><dd>再也</dd></div>
+<div><dt>文章</dt><dd><a href="../posts/index.html" data-site-posts>查看归档 →</a></dd></div>
+<div><dt>分类</dt><dd><a href="../posts/index.html" data-site-categories>查看分类 →</a></dd></div>
+<div><dt>最近发表</dt><dd data-site-latest>—</dd></div>
+<div class="site-fact-stat" id="busuanzi_container_site_uv"><dt>访客数</dt><dd><span id="busuanzi_value_site_uv">—</span> 人</dd></div>
+<div class="site-fact-stat" id="busuanzi_container_site_pv"><dt>浏览量</dt><dd><span id="busuanzi_value_site_pv">—</span> 次</dd></div>
+</dl><p class="sidebar-caption">访问统计由不蒜子提供，未加载时显示 —。</p></section></aside>
+</div>
+
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> 再也的小站</p>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="../posts/index.html">文章</a>
+        <a href="../about.html">关于</a>
+        <a href="https://github.com/DunYujian" rel="me noopener">GitHub · 再也</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261130-1" defer></script>
+  <script src="../assets/js/comments.js?v=20261130-1" defer></script>
+  <script src="../assets/js/music.js?v=20261130-1" defer></script>
+  <script src="../assets/js/fish.js?v=20261130-1" defer></script>
+  <script src="../assets/js/stats.js?v=20261130-1" defer></script>
+  <script src="../assets/js/widgets.js?v=20261130-1" defer></script>
+<script src="../assets/js/calendar-engine.js?v=20261130-1" defer></script>
+<script src="../assets/js/calendar.js?v=20261130-1" defer></script>
+<script src="../assets/js/navigation.js?v=20261130-1" defer></script>
+<script defer src="../assets/js/cursor-hearts.js?v=20261130-1"></script>
+</body>
+</html>
